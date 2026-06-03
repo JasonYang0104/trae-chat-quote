@@ -1,122 +1,159 @@
-# Trae Chat Quote · 会话片段引用
+# Quote-for-Trae · 会话片段引用
 
-> 把你在 AI 回复里选中的文本，一键整理成**带来源标记的引用块**，粘回 Trae 输入框继续追问。
->
-> **v0.2.5 · 自动引用体验加固版**
+![GitHub release](https://img.shields.io/github/v/release/JasonYang0104/Quote-for-Trae?style=flat-square)
+![Tests](https://img.shields.io/badge/tests-34%2F34-1B365D?style=flat-square)
+![VS%20Code](https://img.shields.io/badge/VS%20Code-Extension-1B365D?style=flat-square)
+![License](https://img.shields.io/badge/license-not%20specified-lightgrey?style=flat-square)
 
----
+把你在 Trae AI 回复里选中的文本，整理成带来源标记的 Markdown 引用块，再粘回输入框继续追问。
 
-## 它解决什么
-
-在 Trae 里想针对 AI 回复的某一段追问时，手动拼 `>` 引用、再粘回输入框很繁琐。这个扩展把"整理格式 + 标注来源"这一步自动化，让你专注提问。
-
-产出的引用长这样（是消息正文的一部分，**发送后保留在历史里可回溯**）：
-
-```
+```markdown
 > [引用 · Agent 回复]
 > 你选中的内容……
 ```
 
----
+它解决的是一个很小但高频的问题：想追问 AI 回复里的某一段时，不用再手动拼 `>` 引用、来源标签和换行格式。
 
-## 安装
+## 30 秒开始
 
-本扩展未发布到市场，通过本地 `.vsix` 安装：
+1. 打开 [v0.2.5 Release](https://github.com/JasonYang0104/Quote-for-Trae/releases/tag/v0.2.5)。
+2. 下载 `quote-for-trae-0.2.5.vsix`。
+3. 在 Trae / VS Code 左侧打开扩展面板。
+4. 点击扩展面板右上角 `...` → `Install from VSIX... / 从 VSIX 安装...`。
+5. 选择刚下载的 `.vsix` 文件，安装后 Reload 窗口。
 
-1. 在 Trae/VS Code 左侧点 **扩展** 图标
-2. 扩展面板右上角 **`...`** → **「从 VSIX 安装 / Install from VSIX...」**
-3. 选择根目录下的 **`trae-chat-quote-0.2.5.vsix`**
-4. 安装后 **Reload 窗口**
+安装好后，推荐先试这一条路径：
 
-> 升级时：建议先卸载旧版本 → Reload → 再装新 `.vsix` → Reload，避免旧代码残留。
+```text
+Cmd+' 开启引用监听 → 复制 AI 回复中的一段 → Cmd+V 粘贴到输入框 → Cmd+' 关闭引用监听
+```
 
----
+## 适合谁
 
-## 使用
+- 你经常在 Trae 里针对 AI 回复的某一段继续追问。
+- 你希望引用内容发送后仍然留在消息正文里，方便回看。
+- 你接受通过剪贴板中转来获得更顺手的引用体验。
+- 你知道监听剪贴板有隐私风险，愿意在需要时开启、用完关闭。
 
-两种用法，按你想要"省力"还是"安全"选。
+## 使用方式
 
-### 用法一 · 自动监听（最少操作，推荐日常用）
+### 方式一：自动监听，推荐日常用
 
-1. 按 `Cmd+'`（或点状态栏的 **「引用:关」**）**开启监听**，状态栏变成醒目的 **「引用监听中」**
-2. 在 AI 回复里选中文本 → `Cmd+C`，剪贴板**自动**变成引用格式
-3. 在 Trae 输入框 `Cmd+V` 粘贴，接着打问题，发送
-4. 用完按 `Cmd+'` **关掉监听**
+这是最省操作的方式。
 
-> 「先选中再开启」也支持：选好文字、Cmd+C 后再按 `Cmd+'`，同样会被捕获。已经是 `> [引用 · ...]` 的内容不会被二次包裹。
+1. 按 `Cmd+'`，或点击状态栏的 `引用:关`。
+2. 状态栏变成醒目的 `引用监听中`。
+3. 在 AI 回复里选中一段文本，按 `Cmd+C`。
+4. 剪贴板会自动变成引用格式。
+5. 回到 Trae 输入框，按 `Cmd+V` 粘贴。
+6. 用完再次按 `Cmd+'` 关闭监听。
 
-⚠️ **隐私提示**：监听开启期间，扩展会读取并改写你复制的内容。为降低误伤，扩展**只在当前 IDE 窗口处于焦点时**才改写——你切到别的窗口或别的 App（如浏览器）复制东西时不受影响。即便如此，仍建议**只在用 Trae 聊天时开启、用完即关**。系统剪贴板是全局唯一的，扩展无法分辨复制来源，焦点闸门是这一限制下最干净的折中。v0.2.5 起，监听中状态栏会使用警示底色，并在开启提示里明确提醒关闭。
+连续引用三段时，只需要开一次监听，后面连续复制和粘贴即可，不需要每段都额外触发命令。
 
-### 用法二 · 手动整理（不开监听时的兜底）
+### 方式二：手动整理，安全兜底
 
-1. 选中文本 `Cmd+C`
-2. 命令面板 `Cmd+Shift+P` → **`Trae 引用：把剪贴板文本整理为引用`**
-3. `Cmd+V` 粘贴
+不想开启监听时，用这个方式。
 
----
+1. 在 AI 回复里选中文本，按 `Cmd+C`。
+2. 打开命令面板 `Cmd+Shift+P`。
+3. 运行 `Trae 引用：把剪贴板文本整理为引用`。
+4. 回到 Trae 输入框，按 `Cmd+V` 粘贴。
+
+## 隐私与边界
+
+自动监听开启期间，扩展会读取并改写剪贴板内容。为降低误伤，它只在当前 IDE 窗口处于焦点时改写；切到浏览器、密码管理器或其他 App 后复制内容，不应被改写。
+
+仍然建议遵守两条规则：
+
+- 只在需要引用 Trae 回复时开启。
+- 用完马上关闭。
+
+这个扩展做不到以下事情：
+
+- 不能在 Trae 聊天气泡里加右键 `引用` 菜单。
+- 不能自动把引用文本写进 Trae 输入框。
+- 拿不到来源 message ID，所以不能点击引用跳回原文。
+
+原因是外部 VS Code 扩展无法访问 Trae 聊天 webview 的内部 DOM 和 composer 状态。本项目只使用公开、稳定的 VS Code API 和系统剪贴板。
 
 ## 配置
 
-| 配置项 | 默认 | 说明 |
-|---|---|---|
-| `traeChatQuote.sourceLabel` | `Agent 回复` | 引用块头部显示的来源标签 |
-| `traeChatQuote.pollIntervalMs` | `400` | 自动监听的轮询间隔（毫秒）。越小越灵敏越耗电，建议 200–500 |
+| 配置项 | 默认值 | 说明 |
+|---|---:|---|
+| `traeChatQuote.sourceLabel` | `Agent 回复` | 引用块头部的来源标签 |
+| `traeChatQuote.pollIntervalMs` | `400` | 自动监听轮询间隔，越小越灵敏但越耗电 |
 | `traeChatQuote.showStatusBarButton` | `true` | 是否显示状态栏开关按钮 |
 
-> 快捷键 `Cmd+'` 可在键盘快捷方式设置里改键（命令 `traeChatQuote.toggleAutoCapture`）。
-
----
+快捷键可以在键盘快捷方式里改，命令 ID 是 `traeChatQuote.toggleAutoCapture`。
 
 ## 故障排查
 
-| 现象 | 原因 / 办法 |
+| 现象 | 处理方式 |
 |---|---|
-| 按 `Cmd+'` 弹出系统「退出登录」 | 那是旧版本用的 `Cmd+Shift+Q`（macOS 系统键）。本版已改 `Cmd+'`，请确认装的是 v0.2.5 |
-| 状态栏没有「引用」开关 | 安装后没 Reload → `Cmd+Shift+P` 搜 `Reload Window` |
-| 开了监听但复制不变引用 | 确认状态栏是「引用监听中」；且复制时焦点在本 IDE 窗口 |
-| 复制后立刻粘贴拿到原文 | 轮询有最多约一个间隔（默认 400ms）的延迟，稍等半秒再粘；或调小 `pollIntervalMs` |
-| 在浏览器/别的窗口复制被改写 | 不应发生（焦点闸门）。若发生请确认是 v0.2.5 |
-| 已经是引用格式的文本再次复制 | v0.2.5 起不会二次包裹；若仍出现嵌套引用，请确认安装包版本 |
-| 开启监听时报读取剪贴板失败 | 当前系统剪贴板暂不可读，监听不会开启；重试或先手动复制一段普通文本 |
-
----
-
-## 已知边界（平台限制，非缺陷）
-
-- 不能在 Trae 气泡里加右键「引用」菜单，也不能自动粘贴进输入框——外部扩展进不去 Trae 的会话 webview。
-- 拿不到来源消息 ID / 位置，**做不了「点引用跳回原文」**。
-- 这些要突破需 Trae 官方开放聊天桥接或自建前端。本扩展只做公开 VS Code API 能稳定支持的剪贴板中转方案。
-
----
-
-## 项目结构
-
-```
-src/
-  quote.ts      纯函数核心：formatQuote / isQuote（零依赖，可单测）
-  handler.ts    命令编排：手动整理 + 自动捕获（依赖注入，可 mock）
-  watcher.ts    剪贴板监听器：轮询/防自触发/焦点闸门
-  extension.ts  扩展入口（薄壳）：注册命令、状态栏、接线真实 vscode API
-test/           node:test 单测 + 集成测试（34 个）
-docs/           发布简报
-```
-
----
+| 状态栏没有 `引用` 开关 | 安装后执行 `Reload Window` |
+| 开启监听后复制没有变引用 | 确认状态栏是 `引用监听中`，且复制时当前 IDE 窗口处于焦点 |
+| 复制后立刻粘贴还是原文 | 等半秒再粘贴，或调小 `pollIntervalMs` |
+| 在浏览器或其他 App 复制被改写 | 不应发生；请确认安装的是 v0.2.5，并先关闭监听 |
+| 已经是引用格式的文本又被包了一层 | v0.2.5 起不应发生；请确认安装包版本 |
+| 开启监听时报读取剪贴板失败 | 当前系统剪贴板暂不可读，先复制一段普通文本后重试 |
 
 ## 开发
 
 ```bash
+git clone https://github.com/JasonYang0104/Quote-for-Trae.git
+cd Quote-for-Trae
 npm install
-npm test         # 跑全部测试（node:test + tsx）
-npm run compile  # 类型检查 + 产出 out/
-npm run package  # 打 .vsix（需 @vscode/vsce）
+npm test
+npm run compile
+npm run package
 ```
 
-测试驱动开发（TDD）：核心逻辑先写测试、再实现。当前 **34/34 全绿**。
+常用命令：
 
----
+| 命令 | 用途 |
+|---|---|
+| `npm test` | 跑全部 node:test 测试 |
+| `npm run compile` | TypeScript 编译 |
+| `npm run package` | 打包 VSIX |
+
+当前测试覆盖：34/34。
+
+## Repo 结构
+
+```text
+Quote-for-Trae/
+├── README.md
+├── CHANGELOG.md
+├── package.json
+├── package-lock.json
+├── tsconfig.json
+├── src/
+│   ├── quote.ts       # formatQuote / isQuote，纯函数核心
+│   ├── handler.ts     # 手动整理与自动捕获处理器
+│   ├── watcher.ts     # 剪贴板监听、防自触发、生命周期
+│   └── extension.ts   # VS Code 扩展入口和状态栏接线
+└── test/
+    ├── quote.test.ts
+    ├── handler.test.ts
+    ├── autocapture.test.ts
+    ├── watcher.test.ts
+    └── reopen.test.ts
+```
 
 ## 版本
 
-- **v0.2.5** — 自动引用体验加固版。保留 v0.2.4 的自动监听手感，增加手动/自动幂等保护、自动写回失败边界、监听中状态栏警示。
-- **v0.2.4** — 第一个可用版本。含手动整理 + 自动监听（含焦点闸门、先选中再开启修复）。
+### v0.2.5
+
+- 保留 `Cmd+'` 开启/关闭自动引用监听的核心手感。
+- 已引用文本不会被二次包裹。
+- 自动写回剪贴板失败时不会污染 watcher 状态。
+- 监听中状态栏使用更醒目的警示状态。
+- 测试从 31 项增至 34 项。
+
+### v0.2.4
+
+第一个可用版本：手动整理 + 自动监听 + 焦点闸门 + 防自触发 + 先选中再开启支持。
+
+## License
+
+当前未指定开源许可证。公开可见不等于授权复用；如果需要二次分发或商业使用，请先联系作者。

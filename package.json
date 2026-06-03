@@ -1,7 +1,7 @@
 {
-  "name": "trae-chat-quote",
-  "displayName": "Trae Chat Quote",
-  "description": "Format selected Trae AI reply text from the clipboard into a Markdown quote block for follow-up prompts.",
+  "name": "quote-for-trae",
+  "displayName": "Quote-for-Trae",
+  "description": "Format selected Trae AI reply text into Markdown quote blocks via the clipboard.",
   "version": "0.2.5",
   "publisher": "trae-quote",
   "engines": {
@@ -37,7 +37,7 @@
       }
     ],
     "configuration": {
-      "title": "Trae Chat Quote",
+      "title": "Quote-for-Trae",
       "properties": {
         "traeChatQuote.sourceLabel": {
           "type": "string",
@@ -62,7 +62,7 @@
     "compile": "tsc -p ./",
     "watch": "tsc -watch -p ./",
     "test": "node --test --import tsx \"./test/**/*.test.ts\"",
-    "package": "vsce package --no-dependencies --baseContentUrl https://github.com/JasonYang0104/trae-chat-quote/blob/main --baseImagesUrl https://github.com/JasonYang0104/trae-chat-quote/raw/main"
+    "package": "vsce package --no-dependencies --baseContentUrl https://github.com/JasonYang0104/Quote-for-Trae/blob/main --baseImagesUrl https://github.com/JasonYang0104/Quote-for-Trae/raw/main"
   },
   "devDependencies": {
     "@types/node": "^20.0.0",
@@ -73,10 +73,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/JasonYang0104/trae-chat-quote.git"
+    "url": "git+https://github.com/JasonYang0104/Quote-for-Trae.git"
   },
   "bugs": {
-    "url": "https://github.com/JasonYang0104/trae-chat-quote/issues"
+    "url": "https://github.com/JasonYang0104/Quote-for-Trae/issues"
   },
-  "homepage": "https://github.com/JasonYang0104/trae-chat-quote#readme"
+  "homepage": "https://github.com/JasonYang0104/Quote-for-Trae#readme"
 }
