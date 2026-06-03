@@ -1,0 +1,82 @@
+{
+  "name": "trae-chat-quote",
+  "displayName": "Trae Chat Quote",
+  "description": "Format selected Trae AI reply text from the clipboard into a Markdown quote block for follow-up prompts.",
+  "version": "0.2.5",
+  "publisher": "trae-quote",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "traeChatQuote.quoteFromClipboard",
+        "title": "Trae 引用：把剪贴板文本整理为引用",
+        "category": "Trae Quote"
+      },
+      {
+        "command": "traeChatQuote.toggleAutoCapture",
+        "title": "Trae 引用：开关剪贴板自动监听",
+        "category": "Trae Quote"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "traeChatQuote.toggleAutoCapture",
+        "key": "cmd+'",
+        "mac": "cmd+'",
+        "win": "ctrl+'",
+        "linux": "ctrl+'"
+      }
+    ],
+    "configuration": {
+      "title": "Trae Chat Quote",
+      "properties": {
+        "traeChatQuote.sourceLabel": {
+          "type": "string",
+          "default": "Agent 回复",
+          "description": "引用块头部显示的来源标签，例如 “Agent 回复”。"
+        },
+        "traeChatQuote.showStatusBarButton": {
+          "type": "boolean",
+          "default": true,
+          "description": "是否在状态栏显示引用监听开关按钮。"
+        },
+        "traeChatQuote.pollIntervalMs": {
+          "type": "number",
+          "default": 400,
+          "minimum": 100,
+          "description": "模式 B 剪贴板监听的轮询间隔（毫秒）。越小越灵敏但越耗电，建议 200-500。"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "node --test --import tsx \"./test/**/*.test.ts\"",
+    "package": "vsce package --no-dependencies --baseContentUrl https://github.com/JasonYang0104/trae-chat-quote/blob/main --baseImagesUrl https://github.com/JasonYang0104/trae-chat-quote/raw/main"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.9.1",
+    "tsx": "^4.7.0",
+    "typescript": "^5.4.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JasonYang0104/trae-chat-quote.git"
+  },
+  "bugs": {
+    "url": "https://github.com/JasonYang0104/trae-chat-quote/issues"
+  },
+  "homepage": "https://github.com/JasonYang0104/trae-chat-quote#readme"
+}
